@@ -179,16 +179,34 @@ function getOrCreatePeer(remoteId) {
     };
     pc.oniceconnectionstatechange = () => {
         console.log("ICE connection state:", pc.iceConnectionState, "for peer", remoteId);
+        statusEl.textContent = pc.iceConnectionState;
         if (pc.iceConnectionState === "failed") {
             console.error("ICE connection failed, attempting restart...");
+            statusEl.textContent = "Reconnecting...";
             pc.restartIce();
         }
+        if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed") {
+            statusEl.textContent = "Connected";
+        }
+    };
+    pc.onicegatheringstatechange = () => {
+        console.log("ICE gathering state:", pc.iceGatheringState, "for peer", remoteId);
+    };
+    pc.onsignalingstatechange = () => {
+        console.log("Signaling state:", pc.signalingState, "for peer", remoteId);
     };
     pc.onconnectionstatechange = () => {
         console.log("Connection state:", pc.connectionState, "for peer", remoteId);
-        statusEl.textContent = pc.connectionState === "connected" ? "Connected" : pc.connectionState;
-        if (pc.connectionState === "failed") {
+        if (pc.connectionState === "connected") {
+            statusEl.textContent = "Connected";
+        } else if (pc.connectionState === "failed") {
             console.error("WebRTC connection failed with peer", remoteId);
+            statusEl.textContent = "Failed - Retrying...";
+            setTimeout(() => {
+                console.log("Retrying connection to", remoteId);
+                removePeer(remoteId);
+                startCall(remoteId);
+            }, 2000);
         }
     };
 
@@ -509,14 +527,17 @@ if (socket) {
     });
 
     socket.on("offer", ({ from, offer }) => {
+        console.log("Received offer from", from);
         handleOffer(from, offer);
     });
 
     socket.on("answer", ({ from, answer }) => {
+        console.log("Received answer from", from);
         handleAnswer(from, answer);
     });
 
     socket.on("ice-candidate", ({ from, candidate }) => {
+        console.log("Received ICE candidate from", from);
         handleIceCandidate(from, candidate);
     });
 
