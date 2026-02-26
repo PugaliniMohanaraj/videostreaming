@@ -65,9 +65,18 @@ const rtcConfig = {
         { urls: "stun:stun.l.google.com:19302" },
         { urls: "stun:stun1.l.google.com:19302" },
         { urls: "stun:stun2.l.google.com:19302" },
-        { urls: "stun:stun3.l.google.com:19302" },
-        { urls: "stun:stun4.l.google.com:19302" },
+        {
+            urls: "turn:relay1.expressturn.com:443",
+            username: "efGQKJYVPQCBWKYOYM",
+            credential: "0TSXqAuvj7aCtDIi",
+        },
+        {
+            urls: "turns:relay1.expressturn.com:443",
+            username: "efGQKJYVPQCBWKYOYM",
+            credential: "0TSXqAuvj7aCtDIi",
+        },
     ],
+    iceCandidatePoolSize: 10,
 };
 
 // ——— Media & WebRTC ———
@@ -147,6 +156,7 @@ function getOrCreatePeer(remoteId) {
     });
 
     pc.ontrack = (e) => {
+        console.log("Got remote track from", remoteId, e.track.kind);
         if (videoEl.srcObject !== e.streams[0]) {
             videoEl.srcObject = e.streams[0];
             statusEl.textContent = "Connected";
@@ -154,10 +164,19 @@ function getOrCreatePeer(remoteId) {
     };
     pc.onicecandidate = (e) => {
         if (e.candidate) {
+            console.log("Sending ICE candidate to", remoteId, e.candidate.type);
             socket.emit("ice-candidate", { to: remoteId, room: currentRoomId, candidate: e.candidate });
         }
     };
+    pc.oniceconnectionstatechange = () => {
+        console.log("ICE connection state:", pc.iceConnectionState, "for peer", remoteId);
+        if (pc.iceConnectionState === "failed") {
+            console.error("ICE connection failed, attempting restart...");
+            pc.restartIce();
+        }
+    };
     pc.onconnectionstatechange = () => {
+        console.log("Connection state:", pc.connectionState, "for peer", remoteId);
         statusEl.textContent = pc.connectionState === "connected" ? "Connected" : pc.connectionState;
         if (pc.connectionState === "failed") {
             console.error("WebRTC connection failed with peer", remoteId);
