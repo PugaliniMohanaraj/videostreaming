@@ -63,17 +63,26 @@ const peerMap = new Map();
 const rtcConfig = {
     iceServers: [
         { urls: "stun:stun.l.google.com:19302" },
-        { urls: "stun:stun1.l.google.com:19302" },
-        { urls: "stun:stun2.l.google.com:19302" },
+        { urls: "stun:stun.relay.metered.ca:80" },
         {
-            urls: "turn:relay1.expressturn.com:443",
-            username: "efGQKJYVPQCBWKYOYM",
-            credential: "0TSXqAuvj7aCtDIi",
+            urls: "turn:global.relay.metered.ca:80",
+            username: "0b68424087eca4949004b6aa",
+            credential: "ox/368UgycEW2z9u",
         },
         {
-            urls: "turns:relay1.expressturn.com:443",
-            username: "efGQKJYVPQCBWKYOYM",
-            credential: "0TSXqAuvj7aCtDIi",
+            urls: "turn:global.relay.metered.ca:80?transport=tcp",
+            username: "0b68424087eca4949004b6aa",
+            credential: "ox/368UgycEW2z9u",
+        },
+        {
+            urls: "turn:global.relay.metered.ca:443",
+            username: "0b68424087eca4949004b6aa",
+            credential: "ox/368UgycEW2z9u",
+        },
+        {
+            urls: "turns:global.relay.metered.ca:443?transport=tcp",
+            username: "0b68424087eca4949004b6aa",
+            credential: "ox/368UgycEW2z9u",
         },
     ],
     iceCandidatePoolSize: 10,
