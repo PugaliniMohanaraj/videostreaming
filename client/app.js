@@ -62,7 +62,6 @@ const peerMap = new Map();
 
 const rtcConfig = {
     iceServers: [
-        { urls: "stun:stun.l.google.com:19302" },
         { urls: "stun:stun.relay.metered.ca:80" },
         {
             urls: "turn:global.relay.metered.ca:80",
@@ -85,7 +84,7 @@ const rtcConfig = {
             credential: "ox/368UgycEW2z9u",
         },
     ],
-    iceCandidatePoolSize: 10,
+    iceTransportPolicy: "all",
 };
 
 // ——— Media & WebRTC ———
@@ -518,7 +517,8 @@ if (socket) {
         const displayName = typeof data === "object" && data.displayName ? data.displayName : id.slice(0, 8);
         peerNames.set(id, displayName);
         console.log("Peer joined:", id, displayName);
-        startCall(id);
+        // Don't start call here - wait for the new peer to call us via existing-peers
+        // This prevents both peers from calling each other simultaneously
     });
 
     socket.on("user-renamed", ({ id, displayName }) => {
@@ -526,9 +526,13 @@ if (socket) {
         updatePeerLabel(id);
     });
 
-    socket.on("offer", ({ from, offer }) => {
+    socket.on("offer", async ({ from, offer }) => {
         console.log("Received offer from", from);
-        handleOffer(from, offer);
+        // Create peer if doesn't exist (new joiner calling us)
+        if (!peerMap.has(from)) {
+            getOrCreatePeer(from);
+        }
+        await handleOffer(from, offer);
     });
 
     socket.on("answer", ({ from, answer }) => {
