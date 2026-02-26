@@ -5,7 +5,7 @@ function getServerUrl() {
     if (override) return override.replace(/\/$/, "");
     if (window.location.origin && (window.location.origin.startsWith("http://") || window.location.origin.startsWith("https://")))
         return window.location.origin;
-    return "http://localhost:3000";
+    return "http://localhost:10000";
 }
 const SERVER_URL = getServerUrl();
 // Use polling first for better compatibility, then upgrade to websocket
@@ -64,21 +64,9 @@ const rtcConfig = {
     iceServers: [
         { urls: "stun:stun.l.google.com:19302" },
         { urls: "stun:stun1.l.google.com:19302" },
-        {
-            urls: "turn:openrelay.metered.ca:80",
-            username: "openrelayproject",
-            credential: "openrelayproject",
-        },
-        {
-            urls: "turn:openrelay.metered.ca:443",
-            username: "openrelayproject",
-            credential: "openrelayproject",
-        },
-        {
-            urls: "turn:openrelay.metered.ca:443?transport=tcp",
-            username: "openrelayproject",
-            credential: "openrelayproject",
-        },
+        { urls: "stun:stun2.l.google.com:19302" },
+        { urls: "stun:stun3.l.google.com:19302" },
+        { urls: "stun:stun4.l.google.com:19302" },
     ],
 };
 
@@ -508,7 +496,8 @@ if (socket) {
         appendMessage(message, from, displayName || from.slice(0, 8), from === socket.id, isHost);
     });
 
-    socket.on("user-left", (peerId) => {
+    socket.on("user-left", (data) => {
+        const peerId = typeof data === "string" ? data : data.id;
         removePeer(peerId);
     });
 }

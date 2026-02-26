@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Video Conference — WebRTC</title>
+    <title>VisionPrime — Video Conference</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,9 +14,34 @@
     <div id="lobbyPage" class="lobby-page">
         <div class="lobby-card">
             <div class="lobby-header">
-                <span class="app-title-icon">◇</span>
-                <h1 class="lobby-title">Video Conference</h1>
-                <p class="lobby-subtitle">Join a room to start your video call</p>
+                <div class="brand-logo">
+                    <svg class="logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#58a6ff"/>
+                                <stop offset="50%" style="stop-color:#a855f7"/>
+                                <stop offset="100%" style="stop-color:#ec4899"/>
+                            </linearGradient>
+                            <linearGradient id="innerGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#06b6d4"/>
+                                <stop offset="100%" style="stop-color:#8b5cf6"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Outer eye shape -->
+                        <path d="M32 8C18 8 6 20 2 32c4 12 16 24 30 24s26-12 30-24C58 20 46 8 32 8z" stroke="url(#logoGradient)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Inner iris circle -->
+                        <circle cx="32" cy="32" r="12" stroke="url(#innerGradient)" stroke-width="2.5" fill="none"/>
+                        <!-- Pupil with play button -->
+                        <circle cx="32" cy="32" r="6" fill="url(#logoGradient)"/>
+                        <!-- Play triangle in pupil -->
+                        <path d="M30 29l5 3-5 3z" fill="#ffffff"/>
+                        <!-- Vision rays -->
+                        <path d="M10 32h6M48 32h6" stroke="url(#logoGradient)" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M14 20l4 3M46 20l-4 3M14 44l4-3M46 44l-4-3" stroke="url(#logoGradient)" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+                    </svg>
+                </div>
+                <h1 class="lobby-title">VisionPrime</h1>
+                <p class="lobby-subtitle">Connect seamlessly with crystal-clear video calls</p>
             </div>
             <form id="lobbyForm" class="lobby-form">
                 <div class="form-group">
@@ -37,8 +62,19 @@
         <header class="app-header">
             <div class="app-header-inner">
                 <h1 class="app-title">
-                    <span class="app-title-icon">◇</span>
-                    Video Conference
+                    <svg class="app-logo-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+                        <defs>
+                            <linearGradient id="headerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#58a6ff"/>
+                                <stop offset="100%" style="stop-color:#a855f7"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M32 8C18 8 6 20 2 32c4 12 16 24 30 24s26-12 30-24C58 20 46 8 32 8z" stroke="url(#headerLogoGradient)" stroke-width="3" fill="none"/>
+                        <circle cx="32" cy="32" r="10" stroke="url(#headerLogoGradient)" stroke-width="2.5" fill="none"/>
+                        <circle cx="32" cy="32" r="5" fill="url(#headerLogoGradient)"/>
+                        <path d="M30.5 30l4 2-4 2z" fill="#ffffff"/>
+                    </svg>
+                    VisionPrime
                 </h1>
                 <div class="room-bar">
                     <span id="roomDisplay" class="room-display"></span>
@@ -95,7 +131,6 @@
                     <button type="button" id="sendBtn" class="btn btn-send" disabled>Send</button>
                 </div>
             </aside>
-        </main>
         </main>
     </div>
 
