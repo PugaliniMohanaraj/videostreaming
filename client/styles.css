@@ -447,6 +447,11 @@ body {
     object-fit: cover;
 }
 
+/* Mirror local (self) video so it looks natural, like a mirror */
+.video-panel-local .video-wrap video {
+    transform: scaleX(-1);
+}
+
 .video-controls {
     display: flex;
     gap: 0.5rem;
